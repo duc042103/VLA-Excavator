@@ -1,0 +1,6 @@
+[submodule "references/OPERA-ZX200"]
+	path = references/OPERA-ZX200
+	url = https://github.com/pwri-opera/zx200_ros2.git
+[submodule "references/TERA"]
+	path = references/TERA
+	url = https://github.com/droneslab/tera-simulation.git
