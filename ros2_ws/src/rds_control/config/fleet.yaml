@@ -1,0 +1,21 @@
+# Logical channel order after the receiver adapter. Verify before connecting a receiver.
+bucket_excavator:
+  attachment: bucket
+  source: joy
+  axes: [0, 1, 2, 3, 4, 5]
+  signs: [1, 1, 1, 1, 1, 1]
+  deadman: 0
+  strike_button: 1
+  deadband: 0.05
+  timeout_ms: 200
+  serial_port: ""
+breaker_excavator:
+  attachment: breaker
+  source: joy
+  axes: [0, 1, 2, 3, 4, 5]
+  signs: [1, 1, 1, 1, 1, 1]
+  deadman: 0
+  strike_button: 1
+  deadband: 0.05
+  timeout_ms: 200
+  serial_port: ""

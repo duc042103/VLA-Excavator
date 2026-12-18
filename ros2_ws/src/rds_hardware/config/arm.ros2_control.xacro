@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Include this macro inside the existing robot description. -->
+  <xacro:macro name="rds_axis" params="joint mode">
+    <joint name="${joint}">
+      <command_interface name="${mode}"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+  <xacro:macro name="rds_sim_system" params="robot_ns slew boom arm tool mode:=velocity">
+    <ros2_control name="${robot_ns}_arm" type="system">
+      <hardware>
+        <plugin>rds_hardware/TopicSystem</plugin>
+        <param name="robot_ns">${robot_ns}</param>
+      </hardware>
+      <xacro:rds_axis joint="${slew}" mode="${mode}"/>
+      <xacro:rds_axis joint="${boom}" mode="${mode}"/>
+      <xacro:rds_axis joint="${arm}" mode="${mode}"/>
+      <xacro:rds_axis joint="${tool}" mode="${mode}"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>

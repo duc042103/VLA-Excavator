@@ -1,0 +1,6 @@
+# Synthetic simulation fixture in rad/s. Replace every curve and time constant.
+timeout_ms: 200
+slew: {points: [[-1, -0.5], [0, 0], [1, 0.5]], lag_s: 0.1}
+boom: {points: [[-1, -0.3], [0, 0], [1, 0.2]], lag_s: 0.1}
+arm: {points: [[-1, -0.4], [0, 0], [1, 0.4]], lag_s: 0.1}
+tool: {points: [[-1, -0.6], [0, 0], [1, 0.5]], lag_s: 0.1}

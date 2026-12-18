@@ -1,6 +1,16 @@
-# Excavator control and sensing references
+# Upstream sources and changes
 
-These links point to the original revisions of TERA and OPERA-ZX200. Cloning this repository requires no external submodules.
+The workspace includes source files directly. The links below preserve the revisions used for review.
+
+| Origin | Local implementation | Changes |
+| --- | --- | --- |
+| [PWRI OPERA zx200_control](https://github.com/pwri-opera/zx200_ros2/tree/9dde6787e02ca58870f71b9bfd06c3bddb33f2b1/zx200_control) | [rds_hardware](../ros2_ws/src/rds_hardware) | Adapted the C++ velocity and effort hardware classes and CMake build. Combined common code, removed COM3, applied per-robot topics and validated feedback by joint name. |
+| [TERA deltacan](https://github.com/droneslab/tera-simulation/tree/7bcddf975d01b60fd2c96c617074c72fdc0c03e2/sim_ws/src/deltacan) | [deltacan](../ros2_ws/src/deltacan) | Kept the original package, build and message fields. Normalized whitespace and added a message comment. |
+| [TERA Sim_Msg_Handler](https://github.com/droneslab/tera-simulation/blob/7bcddf975d01b60fd2c96c617074c72fdc0c03e2/sim_ws/src/Sim_Msg_Handler/Sim_Msg_Handler/deltacan_node.py) | [teleop.py](../ros2_ws/src/rds_control/rds_control/teleop.py) | Adapted the Python publisher and timer. Replaced hardcoded movement with validated input and a separate output message. |
+
+See the [Apache 2.0 license](../LICENSES/Apache-2.0.txt) for the OPERA and TERA ROS package sources above. The TERA Unity scripts, AGX binaries, example robot geometry and machine-specific PID values are excluded. Sensor naming and actuator response are independent implementations. The original TERA publication is [Aluckal et al., SIMPAR 2025](https://doi.org/10.1109/SIMPAR62925.2025.10979147).
+
+## Design references
 
 | Design question | Source | Adaptation notes |
 | --- | --- | --- |

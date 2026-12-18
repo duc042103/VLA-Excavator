@@ -1,0 +1,17 @@
+# Adapted from PWRI OPERA zx200_control. Build one simulation plugin without COM3.
+cmake_minimum_required(VERSION 3.8)
+project(rds_hardware)
+find_package(ament_cmake REQUIRED)
+find_package(hardware_interface REQUIRED)
+find_package(pluginlib REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(rclcpp_lifecycle REQUIRED)
+find_package(sensor_msgs REQUIRED)
+add_library(${PROJECT_NAME} SHARED src/topic_system.cpp)
+target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)
+ament_target_dependencies(${PROJECT_NAME} hardware_interface pluginlib rclcpp
+                          rclcpp_lifecycle sensor_msgs)
+pluginlib_export_plugin_description_file(hardware_interface rds_hardware.xml)
+install(TARGETS ${PROJECT_NAME} DESTINATION lib)
+install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
+ament_package()

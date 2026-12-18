@@ -1,0 +1,6 @@
+<library path="rds_hardware">
+  <class name="rds_hardware/TopicSystem" type="rds_hardware::TopicSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Namespaced velocity or effort requests for a simulation bridge.</description>
+  </class>
+</library>

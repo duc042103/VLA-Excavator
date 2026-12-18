@@ -1,0 +1,10 @@
+# Simulation example only. Align names with the existing articulation and xacro.
+# One controller_manager per namespace. Select velocity in arm.ros2_control.xacro.
+/**/controller_manager:
+  ros__parameters:
+    update_rate: 100
+    arm_controller:
+      type: velocity_controllers/JointGroupVelocityController
+/**/arm_controller:
+  ros__parameters:
+    joints: [swing_joint, boom_joint, arm_joint, tool_joint]
